@@ -5,7 +5,7 @@
 **U-Boot's SPL as the first stage, U-Boot, Linux and a bootable SD card for the Zynq-7000 XC7Z020, built
 from the upstream projects with one command: no Yocto, no Vivado, no Vitis on your PC.**
 
-[![ci](https://github.com/N3b3x/embedded-linux-primer/actions/workflows/ci.yml/badge.svg)](https://github.com/N3b3x/embedded-linux-primer/actions/workflows/ci.yml)
+[![ci](https://github.com/kokeb-labs-platform/embedded-linux-primer/actions/workflows/ci.yml/badge.svg)](https://github.com/kokeb-labs-platform/embedded-linux-primer/actions/workflows/ci.yml)
 ![U-Boot 2026.07](https://img.shields.io/badge/U--Boot-2026.07-2563eb)
 ![Linux 6.18 LTS](https://img.shields.io/badge/Linux-6.18_LTS-0d9488)
 ![Debian 13 armhf / Alpine 3.24 armv7](https://img.shields.io/badge/rootfs-Debian_13_armhf_·_Alpine_3.24-7c3aed)
@@ -79,7 +79,7 @@ cores. Not enabled: the push-buttons, LEDs, Pmods and Zmod ports, which belong t
 
 | Step | Command | What happens |
 | --- | --- | --- |
-| **1. Host setup** (once) | `git clone https://github.com/N3b3x/embedded-linux-primer && cd embedded-linux-primer/boards/zynq7000-eclypse-z7`<br>`./build.sh deps --install` | installs ~35 Ubuntu/Debian packages. The cross-compiler is downloaded later, automatically |
+| **1. Host setup** (once) | `git clone https://github.com/kokeb-labs-platform/embedded-linux-primer && cd embedded-linux-primer/boards/zynq7000-eclypse-z7`<br>`./build.sh deps --install` | installs ~35 Ubuntu/Debian packages. The cross-compiler is downloaded later, automatically |
 | **2. Build** | `./build.sh all`<br>or `./build.sh -r alpine all` | `BOOT.BIN` in minutes, kernel in the long step (~20 min), Debian (full distro, needs qemu-user) or Alpine (tiny, no emulation). Ends with `SD card image: build/deploy/…img` |
 | **3. Flash** | `lsblk -dpo NAME,SIZE,TRAN,MODEL`<br>`./build.sh flash -d /dev/sdX --expand` | refuses system disks, shows the card, asks, writes, grows the root partition to the whole card |
 | **4. Set the board** | **JP5 → SD** (jumper on the two pins labelled "SD"), card in J4, micro-USB from J6, 12 V in J11 | the mode pins are read only at power-on: power-cycle after any change |

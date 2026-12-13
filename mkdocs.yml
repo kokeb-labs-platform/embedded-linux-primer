@@ -8,11 +8,11 @@
 #   python3 tools/build-site.py --strict      the build CI runs (any warning fails)
 site_name: Embedded Linux Primer
 site_description: Build the whole software stack of an embedded Linux board from source, one small board directory at a time.
-site_url: https://n3b3x.github.io/embedded-linux-primer/
-repo_url: https://github.com/N3b3x/embedded-linux-primer
+site_url: https://kokeb-labs-platform.github.io/embedded-linux-primer/
+repo_url: https://github.com/kokeb-labs-platform/embedded-linux-primer
 repo_name: embedded-linux-primer
 edit_uri: ""
-copyright: Copyright &copy; 2026 Nebiyu Tadesse.
+copyright: Copyright &copy; 2026 Kokeb Labs contributors. Text and diagrams CC BY 4.0, code MIT.
 docs_dir: site-src
 site_dir: site-out
 
@@ -36,7 +36,7 @@ theme:
       toggle:
         icon: material/weather-sunny
         name: Switch to dark mode
-  # system fonts: no request to a third-party font service from an internal site
+  # system fonts: the site makes no request to a third-party font service
   font: false
   icon:
     repo: fontawesome/brands/github
@@ -114,4 +114,4 @@ extra:
   generator: false
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/N3b3x/embedded-linux-primer
+      link: https://github.com/kokeb-labs-platform/embedded-linux-primer

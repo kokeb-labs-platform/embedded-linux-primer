@@ -1,7 +1,7 @@
 # Download and flash an image
 
 Ready-built boot images, so that you can put a board to work without building anything first. They are
-built on demand by the [images workflow](https://github.com/N3b3x/embedded-linux-primer/actions/workflows/images.yml)
+built on demand by the [images workflow](https://github.com/kokeb-labs-platform/embedded-linux-primer/actions/workflows/images.yml)
 from the scripts in this repository and published as GitHub Releases. Nothing is built on every push.
 
 > **Read before you flash.** Only the i.MX 8M Plus images have been **booted on hardware**. The STM32MP2
@@ -40,14 +40,14 @@ estimates until the first release is published.
 
 | Board | Image | Download | Size | Verified on hardware |
 | --- | --- | --- | --- | --- |
-| i.MX 8M Plus (Variscite) | SD card, Debian 13 | [`imx8mp-variscite-debian.img.xz`](https://github.com/N3b3x/embedded-linux-primer/releases/latest/download/imx8mp-variscite-debian.img.xz) | about 600 MB | **yes**: VAR-SOM-MX8M-PLUS on Symphony |
-| i.MX 8M Plus (Variscite) | SD card, Alpine 3.24 | [`imx8mp-variscite-alpine.img.xz`](https://github.com/N3b3x/embedded-linux-primer/releases/latest/download/imx8mp-variscite-alpine.img.xz) | about 200 MB | **yes**: VAR-SOM-MX8M-PLUS on Symphony |
+| i.MX 8M Plus (Variscite) | SD card, Debian 13 | [`imx8mp-variscite-debian.img.xz`](https://github.com/kokeb-labs-platform/embedded-linux-primer/releases/latest/download/imx8mp-variscite-debian.img.xz) | about 600 MB | **yes**: VAR-SOM-MX8M-PLUS on Symphony |
+| i.MX 8M Plus (Variscite) | SD card, Alpine 3.24 | [`imx8mp-variscite-alpine.img.xz`](https://github.com/kokeb-labs-platform/embedded-linux-primer/releases/latest/download/imx8mp-variscite-alpine.img.xz) | about 200 MB | **yes**: VAR-SOM-MX8M-PLUS on Symphony |
 
 ### Previews: NOT verified on hardware
 
 These are published only in the `<tag>-preview` pre-release; the files have the same names as they will have once
 verified, but no `latest/download` link serves them. Open the newest
-[pre-release on the releases page](https://github.com/N3b3x/embedded-linux-primer/releases) or use
+[pre-release on the releases page](https://github.com/kokeb-labs-platform/embedded-linux-primer/releases) or use
 the cards above. They may not boot at all: use them next to a serial console.
 
 | Board | Image | File | Size | Why it is a preview |
@@ -66,7 +66,7 @@ checked) and a uuu bundle for the i.MX 8M Plus (see [uuu](#nxp-uuu-flash-the-emm
 - The links work for **anyone who can see the repository**. In a browser that is logged in to GitHub the file
   downloads directly. `curl` and `wget` get a 404 for an internal or private repository because they carry no
   login: use the GitHub CLI instead, for example
-  `gh release download --repo N3b3x/embedded-linux-primer --pattern 'imx8mp-variscite-alpine.img.*' --pattern SHA256SUMS`
+  `gh release download --repo kokeb-labs-platform/embedded-linux-primer --pattern 'imx8mp-variscite-alpine.img.*' --pattern SHA256SUMS`
   (without a tag it takes the latest release; `--dir` chooses the folder; for a preview give its tag, `v1.2.0-preview`).
 - GitHub defines the **latest release** as the most recent release that is neither a draft nor a pre-release
   ([REST API: get the latest release](https://docs.github.com/en/rest/releases/releases)). That is why previews are a

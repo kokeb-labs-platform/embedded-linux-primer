@@ -28,7 +28,7 @@ import yaml
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 BUILD = os.path.join(ROOT, "build")
 SRC = os.path.join(BUILD, "site-src")
-REPO_URL = "https://github.com/N3b3x/embedded-linux-primer"
+REPO_URL = "https://github.com/kokeb-labs-platform/embedded-linux-primer"
 BRANCH = "main"
 
 # Tab names for the boards; a board that is not listed gets its directory name.

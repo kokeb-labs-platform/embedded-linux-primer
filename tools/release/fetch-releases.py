@@ -106,7 +106,7 @@ def main():
             with open(os.path.join(HERE, "images.json"), encoding="utf-8") as fh:
                 repo = json.load(fh)["repo"]
         except (OSError, ValueError, KeyError):
-            repo = "N3b3x/embedded-linux-primer"
+            repo = "kokeb-labs-platform/embedded-linux-primer"
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
     doc = {
         "schema": 1,

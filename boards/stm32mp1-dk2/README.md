@@ -5,7 +5,7 @@
 **Secure firmware, OP-TEE, U-Boot, Linux and a bootable SD card for ST's STM32MP157F Discovery Kit (a 32-bit
 Cortex-A7 board), built from the upstream projects with one command and no Yocto.**
 
-[![ci](https://github.com/N3b3x/embedded-linux-primer/actions/workflows/ci.yml/badge.svg)](https://github.com/N3b3x/embedded-linux-primer/actions/workflows/ci.yml)
+[![ci](https://github.com/kokeb-labs-platform/embedded-linux-primer/actions/workflows/ci.yml/badge.svg)](https://github.com/kokeb-labs-platform/embedded-linux-primer/actions/workflows/ci.yml)
 ![TF-A 2.15](https://img.shields.io/badge/TF--A-2.15.0-e11d48)
 ![OP-TEE 4.11](https://img.shields.io/badge/OP--TEE-4.11.0-e11d48)
 ![U-Boot 2026.07](https://img.shields.io/badge/U--Boot-2026.07-2563eb)
@@ -88,7 +88,7 @@ Cortex-M4 is unused ([12](docs/12-board-tour.md)).
 
 | Step | Command | What happens |
 | --- | --- | --- |
-| **1. Host setup** (once) | `git clone https://github.com/N3b3x/embedded-linux-primer && cd embedded-linux-primer/boards/stm32mp1-dk2`<br>`./build.sh deps --install` | installs ~35 Ubuntu/Debian packages (including `qemu-user-static`: the Debian root filesystem is 32-bit ARM). The cross-compilers are downloaded later, automatically |
+| **1. Host setup** (once) | `git clone https://github.com/kokeb-labs-platform/embedded-linux-primer && cd embedded-linux-primer/boards/stm32mp1-dk2`<br>`./build.sh deps --install` | installs ~35 Ubuntu/Debian packages (including `qemu-user-static`: the Debian root filesystem is 32-bit ARM). The cross-compilers are downloaded later, automatically |
 | **2. Build** | `./build.sh all`<br>or `./build.sh -r alpine all` | firmware in minutes, kernel in the long step, Debian (full distro) or Alpine (tiny, no root). Ends with `SD card image: build/deploy/…img` |
 | **3. Flash** | `lsblk -dpo NAME,SIZE,TRAN,MODEL`<br>`./build.sh flash -d /dev/sdX --expand` | refuses system disks, shows the card, asks, writes, wipes the old U-Boot environment, grows the partition to the whole card |
 | **4. Boot** | boot switch → **SD** ([07](docs/07-flashing-and-booting.md#2-set-the-board-to-boot-from-the-sd-card)), then `picocom -b 115200 --logfile boot.log /dev/ttyACM0` | BL2, OP-TEE and U-Boot text, then the kernel, then a login |

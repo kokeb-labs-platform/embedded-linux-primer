@@ -1,0 +1,159 @@
+# The primer as a course: the order to read it in, for the Kokeb Labs learning hub and anyone else who
+# publishes it. tools/course.py checks this file (every lesson exists, every numbered chapter is listed) and writes
+# build/course.json with each lesson's title and reading time for a site to use.
+#
+#   kind: lesson     read it
+#         lab        run commands on a host or a board
+#         reference  look things up when you need them
+#
+# Titles come from each file's first heading, so they are written in one place only.
+schema: 1
+id: embedded-linux-primer
+title: Embedded Linux Primer
+summary: >-
+  Build the whole software stack of an embedded Linux board from source, one small, readable board directory at a
+  time. No Yocto. Every command explained.
+audience: >-
+  Engineers who know a microcontroller or a Linux desktop and want to know what really happens between power-on and a
+  login prompt on an embedded Linux board.
+next:
+  title: Pulsar
+  summary: >-
+    Kokeb Labs' embedded Linux platform for real products, built from the same layers this course builds by hand.
+  url: https://github.com/kokeb-labs-platform
+modules:
+  - id: concepts
+    title: Concepts
+    level: core
+    summary: What every embedded Linux board has in common, before any board.
+    outcomes:
+      - Name the six layers of the stack and who provides each
+      - Follow a boot chain from the boot ROM to a login prompt
+      - Tell the SD-card image model from the vendor-flash model
+      - Pick the board that fits what you want to learn
+    lessons:
+      - {path: docs/01-what-is-an-embedded-linux-board.md, kind: lesson}
+      - {path: docs/02-boot-chains-compared.md, kind: lesson}
+      - {path: docs/03-two-build-models.md, kind: lesson}
+      - {path: docs/04-choosing-a-board.md, kind: lesson}
+      - {path: docs/05-glossary.md, kind: reference}
+  - id: imx8mp-variscite
+    title: i.MX 8M Plus
+    level: core
+    summary: "The reference board: an SD-card image or USB into the eMMC, booted on real hardware."
+    board: boards/imx8mp-variscite
+    lessons:
+      - {path: boards/imx8mp-variscite/README.md, kind: lesson}
+      - {path: boards/imx8mp-variscite/docs/01-boot-flow.md, kind: lesson}
+      - {path: boards/imx8mp-variscite/docs/02-host-setup.md, kind: lab}
+      - {path: boards/imx8mp-variscite/docs/03-uboot.md, kind: lab}
+      - {path: boards/imx8mp-variscite/docs/04-kernel.md, kind: lab}
+      - {path: boards/imx8mp-variscite/docs/05-rootfs.md, kind: lab}
+      - {path: boards/imx8mp-variscite/docs/06-sdcard-image.md, kind: lab}
+      - {path: boards/imx8mp-variscite/docs/07-flashing-and-boot.md, kind: lab}
+      - {path: boards/imx8mp-variscite/docs/08-customizing.md, kind: lesson}
+      - {path: boards/imx8mp-variscite/docs/09-troubleshooting.md, kind: reference}
+      - {path: boards/imx8mp-variscite/docs/10-versions.md, kind: reference}
+      - {path: boards/imx8mp-variscite/docs/11-using-the-board.md, kind: lesson}
+      - {path: boards/imx8mp-variscite/docs/12-board-tour.md, kind: lesson}
+      - {path: boards/imx8mp-variscite/docs/13-secure-world.md, kind: lesson}
+      - {path: boards/imx8mp-variscite/docs/14-acronyms.md, kind: reference}
+      - {path: boards/imx8mp-variscite/docs/15-source-tour.md, kind: lesson}
+      - {path: boards/imx8mp-variscite/docs/16-booting-from-emmc-with-uuu.md, kind: lab}
+  - id: stm32mp2-dk
+    title: STM32MP2
+    level: elective
+    summary: 64-bit, an upstream or ST's own stack, the secure world and SCMI.
+    board: boards/stm32mp2-dk
+    lessons:
+      - {path: boards/stm32mp2-dk/README.md, kind: lesson}
+      - {path: boards/stm32mp2-dk/docs/01-boot-flow.md, kind: lesson}
+      - {path: boards/stm32mp2-dk/docs/02-host-setup.md, kind: lab}
+      - {path: boards/stm32mp2-dk/docs/03-firmware-and-uboot.md, kind: lab}
+      - {path: boards/stm32mp2-dk/docs/04-kernel.md, kind: lab}
+      - {path: boards/stm32mp2-dk/docs/05-rootfs.md, kind: lab}
+      - {path: boards/stm32mp2-dk/docs/06-sdcard-image.md, kind: lab}
+      - {path: boards/stm32mp2-dk/docs/07-flashing-and-booting.md, kind: lab}
+      - {path: boards/stm32mp2-dk/docs/08-customizing.md, kind: lesson}
+      - {path: boards/stm32mp2-dk/docs/09-troubleshooting.md, kind: reference}
+      - {path: boards/stm32mp2-dk/docs/10-versions.md, kind: reference}
+      - {path: boards/stm32mp2-dk/docs/11-secure-world-and-scmi.md, kind: lesson}
+      - {path: boards/stm32mp2-dk/docs/12-board-tour.md, kind: lesson}
+      - {path: boards/stm32mp2-dk/docs/13-acronyms.md, kind: reference}
+      - {path: boards/stm32mp2-dk/docs/14-first-boot-checklist.md, kind: lesson}
+      - {path: boards/stm32mp2-dk/docs/15-two-stacks.md, kind: lesson}
+  - id: stm32mp1-dk2
+    title: STM32MP1
+    level: elective
+    summary: "The 32-bit sibling: read it next to the MP2 to see what is the chip and what is the family."
+    board: boards/stm32mp1-dk2
+    lessons:
+      - {path: boards/stm32mp1-dk2/README.md, kind: lesson}
+      - {path: boards/stm32mp1-dk2/docs/01-boot-flow.md, kind: lesson}
+      - {path: boards/stm32mp1-dk2/docs/02-host-setup.md, kind: lab}
+      - {path: boards/stm32mp1-dk2/docs/03-firmware-and-uboot.md, kind: lab}
+      - {path: boards/stm32mp1-dk2/docs/04-kernel.md, kind: lab}
+      - {path: boards/stm32mp1-dk2/docs/05-rootfs.md, kind: lab}
+      - {path: boards/stm32mp1-dk2/docs/06-sdcard-image.md, kind: lab}
+      - {path: boards/stm32mp1-dk2/docs/07-flashing-and-booting.md, kind: lab}
+      - {path: boards/stm32mp1-dk2/docs/08-customizing.md, kind: lesson}
+      - {path: boards/stm32mp1-dk2/docs/09-troubleshooting.md, kind: reference}
+      - {path: boards/stm32mp1-dk2/docs/10-versions.md, kind: reference}
+      - {path: boards/stm32mp1-dk2/docs/11-secure-world-and-scmi.md, kind: lesson}
+      - {path: boards/stm32mp1-dk2/docs/12-board-tour.md, kind: lesson}
+      - {path: boards/stm32mp1-dk2/docs/13-acronyms.md, kind: reference}
+      - {path: boards/stm32mp1-dk2/docs/14-the-stm32mp-family.md, kind: lesson}
+      - {path: boards/stm32mp1-dk2/docs/15-first-boot-checklist.md, kind: lesson}
+  - id: zynq7000-eclypse-z7
+    title: Zynq-7000
+    level: elective
+    summary: U-Boot SPL as the first loader, BOOT.BIN, and an FPGA beside the CPU.
+    board: boards/zynq7000-eclypse-z7
+    lessons:
+      - {path: boards/zynq7000-eclypse-z7/README.md, kind: lesson}
+      - {path: boards/zynq7000-eclypse-z7/docs/01-boot-flow.md, kind: lesson}
+      - {path: boards/zynq7000-eclypse-z7/docs/02-host-setup.md, kind: lab}
+      - {path: boards/zynq7000-eclypse-z7/docs/03-uboot-spl.md, kind: lab}
+      - {path: boards/zynq7000-eclypse-z7/docs/04-kernel.md, kind: lab}
+      - {path: boards/zynq7000-eclypse-z7/docs/05-rootfs.md, kind: lab}
+      - {path: boards/zynq7000-eclypse-z7/docs/06-sdcard-image.md, kind: lab}
+      - {path: boards/zynq7000-eclypse-z7/docs/07-flashing-and-booting.md, kind: lab}
+      - {path: boards/zynq7000-eclypse-z7/docs/08-customizing.md, kind: lesson}
+      - {path: boards/zynq7000-eclypse-z7/docs/09-troubleshooting.md, kind: reference}
+      - {path: boards/zynq7000-eclypse-z7/docs/10-versions.md, kind: reference}
+      - {path: boards/zynq7000-eclypse-z7/docs/11-ps-and-pl.md, kind: lesson}
+      - {path: boards/zynq7000-eclypse-z7/docs/12-board-tour.md, kind: lesson}
+      - {path: boards/zynq7000-eclypse-z7/docs/13-zmod-adc.md, kind: lesson}
+      - {path: boards/zynq7000-eclypse-z7/docs/14-first-boot-checklist.md, kind: lesson}
+      - {path: boards/zynq7000-eclypse-z7/docs/15-acronyms.md, kind: reference}
+  - id: jetson-orin-nano
+    title: Jetson Orin Nano
+    level: elective
+    summary: "The other flashing model: firmware in QSPI, flashed from a vendor package over USB."
+    board: boards/jetson-orin-nano
+    lessons:
+      - {path: boards/jetson-orin-nano/README.md, kind: lesson}
+      - {path: boards/jetson-orin-nano/docs/01-boot-flow.md, kind: lesson}
+      - {path: boards/jetson-orin-nano/docs/02-host-setup.md, kind: lab}
+      - {path: boards/jetson-orin-nano/docs/03-bootloader-and-firmware.md, kind: lab}
+      - {path: boards/jetson-orin-nano/docs/04-kernel.md, kind: lab}
+      - {path: boards/jetson-orin-nano/docs/05-rootfs.md, kind: lab}
+      - {path: boards/jetson-orin-nano/docs/06-flash-package.md, kind: lab}
+      - {path: boards/jetson-orin-nano/docs/07-flashing-and-booting.md, kind: lab}
+      - {path: boards/jetson-orin-nano/docs/08-customizing.md, kind: lesson}
+      - {path: boards/jetson-orin-nano/docs/09-troubleshooting.md, kind: reference}
+      - {path: boards/jetson-orin-nano/docs/10-versions.md, kind: reference}
+      - {path: boards/jetson-orin-nano/docs/11-recovery-and-usb-flash.md, kind: lesson}
+      - {path: boards/jetson-orin-nano/docs/12-board-tour.md, kind: lesson}
+      - {path: boards/jetson-orin-nano/docs/13-sd-card-vs-vendor-flash.md, kind: lesson}
+      - {path: boards/jetson-orin-nano/docs/14-acronyms.md, kind: reference}
+      - {path: boards/jetson-orin-nano/docs/15-source-tour.md, kind: lesson}
+  - id: going-further
+    title: Going further
+    level: elective
+    summary: Ready-built images, reproducible builds, and the rules for adding a board of your own.
+    lessons:
+      - {path: docs/downloads.md, kind: lab}
+      - {path: docs/reproducible-builds.md, kind: lesson}
+      - {path: docs/board-contract.md, kind: reference}
+      - {path: docs/image-licences.md, kind: reference}
