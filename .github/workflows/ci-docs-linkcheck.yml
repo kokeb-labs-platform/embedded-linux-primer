@@ -1,4 +1,4 @@
-# External link check through the shared workflow in N3b3x/hf-general-ci-tools. Relative links, and the
+# External link check through the shared Kokeb Labs workflow in kokeb-labs/ci-tools (v1). Relative links, and the
 # site-relative links in site/, are checked by tools/check-links.py and the strict site build in ci.yml.
 name: Docs Link Check CI
 
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   linkcheck:
     name: Documentation Link Check
-    uses: N3b3x/hf-general-ci-tools/.github/workflows/ru-docs-linkcheck.yml@main
+    uses: kokeb-labs/ci-tools/.github/workflows/ru-docs-linkcheck.yml@v1
     with:
       paths: 'docs/** boards/** *.md'
       fail_on_errors: true

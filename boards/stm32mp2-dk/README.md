@@ -5,7 +5,7 @@
 **Secure firmware, OP-TEE, U-Boot, Linux and a bootable SD card for ST's STM32MP257F Discovery Kit,
 built from the upstream projects with one command and no Yocto.**
 
-[![ci](https://github.com/N3b3x/embedded-linux-primer/actions/workflows/ci.yml/badge.svg)](https://github.com/N3b3x/embedded-linux-primer/actions/workflows/ci.yml)
+[![ci](https://github.com/kokeb-labs-platform/embedded-linux-primer/actions/workflows/ci.yml/badge.svg)](https://github.com/kokeb-labs-platform/embedded-linux-primer/actions/workflows/ci.yml)
 ![TF-A 2.15](https://img.shields.io/badge/TF--A-2.15.0-e11d48)
 ![OP-TEE 4.11](https://img.shields.io/badge/OP--TEE-4.11.0-e11d48)
 ![U-Boot 2026.07](https://img.shields.io/badge/U--Boot-2026.07-2563eb)
@@ -106,7 +106,7 @@ Five minutes of checking beats an hour of rebuilding. In this order ([14](docs/1
 
 | Step | Command | What happens |
 | --- | --- | --- |
-| **1. Host setup** (once) | `git clone https://github.com/N3b3x/embedded-linux-primer && cd embedded-linux-primer/boards/stm32mp2-dk`<br>`./build.sh deps --install` | installs ~35 Ubuntu/Debian packages. The cross-compilers are downloaded later, automatically |
+| **1. Host setup** (once) | `git clone https://github.com/kokeb-labs-platform/embedded-linux-primer && cd embedded-linux-primer/boards/stm32mp2-dk`<br>`./build.sh deps --install` | installs ~35 Ubuntu/Debian packages. The cross-compilers are downloaded later, automatically |
 | **2. Build** | `./build.sh -s st all`<br>or `./build.sh all`<br>or `./build.sh -s st -r alpine all` | firmware in minutes, kernel in the long step, Debian (full distro) or Alpine (tiny, no root). Ends with `SD card image: build/deploy-st/…img` (`-s st`) or `build/deploy/…img`. **For a first power-on use `-s st`**: its versions and device trees are the ones a bench-proven configuration booted |
 | **3. Flash** | `lsblk -dpo NAME,SIZE,TRAN,MODEL`<br>`./build.sh -s st flash -d /dev/sdX --expand` | refuses system disks, shows the card, asks, writes, **erases the U-Boot environment area** (a reused card would keep old variables), grows the partition to the whole card. Use the same `-s` as for the build |
 | **4. Boot** | boot switches → **SD** (see the kit's user manual), then `picocom -b 115200 --logfile boot.log /dev/ttyACM0` | BL2, OP-TEE and U-Boot text, then the kernel, then a login. Silent? See [14](docs/14-first-boot-checklist.md) |

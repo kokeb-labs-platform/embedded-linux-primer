@@ -5,11 +5,16 @@
 **Build the whole software stack of an embedded Linux board from source, one small, readable board
 directory at a time. No Yocto. Every command explained.**
 
-[![ci](https://github.com/N3b3x/embedded-linux-primer/actions/workflows/ci.yml/badge.svg)](https://github.com/N3b3x/embedded-linux-primer/actions/workflows/ci.yml)
-[![docs](https://github.com/N3b3x/embedded-linux-primer/actions/workflows/pages.yml/badge.svg)](https://n3b3x.github.io/embedded-linux-primer/)
-[![images](https://github.com/N3b3x/embedded-linux-primer/actions/workflows/images.yml/badge.svg)](https://github.com/N3b3x/embedded-linux-primer/actions/workflows/images.yml)
+A free course from [Kokeb Labs](https://github.com/kokeb-labs), and the way in to Pulsar, its embedded Linux
+platform.
 
-**[Read the documentation site →](https://n3b3x.github.io/embedded-linux-primer/)**
+[![ci](https://github.com/kokeb-labs-platform/embedded-linux-primer/actions/workflows/ci.yml/badge.svg)](https://github.com/kokeb-labs-platform/embedded-linux-primer/actions/workflows/ci.yml)
+[![docs](https://github.com/kokeb-labs-platform/embedded-linux-primer/actions/workflows/pages.yml/badge.svg)](https://kokeb-labs-platform.github.io/embedded-linux-primer/)
+[![images](https://github.com/kokeb-labs-platform/embedded-linux-primer/actions/workflows/images.yml/badge.svg)](https://github.com/kokeb-labs-platform/embedded-linux-primer/actions/workflows/images.yml)
+[![text: CC BY 4.0](https://img.shields.io/badge/text-CC%20BY%204.0-lightgrey)](LICENSE-docs)
+[![code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+
+**[Read the documentation site →](https://kokeb-labs-platform.github.io/embedded-linux-primer/)**
 
 Interactive diagrams you can zoom and step through · a gallery of every diagram · a boot-chain explorer
 
@@ -34,6 +39,20 @@ compiler, scripts that print *why* each command runs, numbered chapters and diag
 Every board README opens with a status table that says exactly what was checked and how. Read it
 before relying on a board. [How to choose →](docs/04-choosing-a-board.md)
 
+## A course, about nine hours of reading
+
+[course.yml](course.yml) puts the primer in reading order: the concepts, then the i.MX 8M Plus as the core board,
+then any of the other four as electives that each show one new idea. Every chapter is marked as a lesson to read,
+a lab to run, or a reference to look things up in. The site publishes the same outline as `course.json`, so the
+Kokeb Labs learning hub, or anyone else, can host the course without changing the Markdown.
+
+## Where it leads: Pulsar
+
+The primer builds a board by hand so that every layer is visible. **Pulsar** is the
+[Kokeb Labs](https://github.com/kokeb-labs-platform) embedded Linux platform for real products, built from
+the same layers: boot chain, kernel, device tree and root filesystem. Finish the concepts and one board, and
+Pulsar will read as familiar ground.
+
 ## Download ready-built images
 
 Builds are not run on every push; they run when
@@ -43,10 +62,10 @@ the rest. [Download and flash guide →](docs/downloads.md)
 
 | Board | Image | Download | Booted on hardware |
 | --- | --- | --- | --- |
-| i.MX 8M Plus | Debian | [imx8mp-variscite-debian.img.xz](https://github.com/N3b3x/embedded-linux-primer/releases/latest/download/imx8mp-variscite-debian.img.xz) | yes |
-| i.MX 8M Plus | Alpine | [imx8mp-variscite-alpine.img.xz](https://github.com/N3b3x/embedded-linux-primer/releases/latest/download/imx8mp-variscite-alpine.img.xz) | yes |
-| STM32MP1, STM32MP2, Zynq-7000 | Debian and Alpine | [releases page](https://github.com/N3b3x/embedded-linux-primer/releases) (`-preview`) | not yet |
-| Jetson Orin Nano | kernel bundle only | [releases page](https://github.com/N3b3x/embedded-linux-primer/releases) (`-preview`) | not yet |
+| i.MX 8M Plus | Debian | [imx8mp-variscite-debian.img.xz](https://github.com/kokeb-labs-platform/embedded-linux-primer/releases/latest/download/imx8mp-variscite-debian.img.xz) | yes |
+| i.MX 8M Plus | Alpine | [imx8mp-variscite-alpine.img.xz](https://github.com/kokeb-labs-platform/embedded-linux-primer/releases/latest/download/imx8mp-variscite-alpine.img.xz) | yes |
+| STM32MP1, STM32MP2, Zynq-7000 | Debian and Alpine | [releases page](https://github.com/kokeb-labs-platform/embedded-linux-primer/releases) (`-preview`) | not yet |
+| Jetson Orin Nano | kernel bundle only | [releases page](https://github.com/kokeb-labs-platform/embedded-linux-primer/releases) (`-preview`) | not yet |
 
 Write an image to a card with `tools/flash-sd.sh <file>.img.xz` (Linux and macOS) or Raspberry Pi Imager
 or balenaEtcher (Windows). The links work after the first release exists.
@@ -75,6 +94,7 @@ or balenaEtcher (Windows). The links work after the first release exists.
 
 ```text
 README.md                this page
+course.yml               the reading order, as modules of lessons, labs and references
 docs/                    the concepts, the board contract, the glossary, the diagrams
 boards/
   imx8mp-variscite/      NXP i.MX 8M Plus on Variscite modules; SD card or eMMC through uuu
@@ -104,9 +124,22 @@ A push to `main` that changes documentation publishes it to GitHub Pages. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for the checks to run first and
 [authoring diagrams](docs/authoring-diagrams.md) for how to add a walkthrough.
 
-## Contributing and licence
+## Contributing
 
 [The board contract](docs/board-contract.md) is the rulebook: same commands, pinned sources, numbered
-chapters, required diagrams and an honest status table. This repository is internal; see
-[LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The software the scripts download
-is not part of this repository and stays under its own licences.
+chapters, required diagrams and an honest status table. [CONTRIBUTING.md](CONTRIBUTING.md) has the checks
+to run and how branches and pull requests work. Questions and ideas go in
+[issues](https://github.com/kokeb-labs-platform/embedded-linux-primer/issues); security problems go through
+[SECURITY.md](.github/SECURITY.md).
+
+## Licence
+
+- **Text and diagrams:** [CC BY 4.0](LICENSE-docs). Share and adapt them, with credit to "Embedded Linux Primer,
+  Kokeb Labs contributors" and a link to this repository.
+- **Code** (scripts, tools, diagram generators, the site's styles and scripts): [MIT](LICENSE).
+- **Files with their own licence:** a file with an SPDX line, and a patch under a board's `patches/`
+  directory, keeps the licence of the project it comes from. Third-party icons are listed in
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The software the scripts download is not part of this repository and stays under its own licences. What
+the published images contain, and under which terms, is in [image licences](docs/image-licences.md).

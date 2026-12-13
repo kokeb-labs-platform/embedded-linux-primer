@@ -1,4 +1,4 @@
-# YAML lint through the shared workflow in N3b3x/hf-general-ci-tools.
+# YAML lint through the shared Kokeb Labs workflow in kokeb-labs/ci-tools (v1).
 name: YAML Lint CI
 
 on:
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   yamllint:
     name: YAML Lint
-    uses: N3b3x/hf-general-ci-tools/.github/workflows/ru-yaml-lint.yml@main
+    uses: kokeb-labs/ci-tools/.github/workflows/ru-yaml-lint.yml@v1
     with:
       paths: '.github/workflows/*.yml,**/*.yml,**/*.yaml'
       config_file: '.yamllint'

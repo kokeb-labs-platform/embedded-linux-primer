@@ -1,0 +1,23 @@
+---
+name: A lesson is unclear or wrong
+description: A chapter, diagram or walkthrough is hard to follow, out of date or wrong.
+labels: ["docs"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Page or diagram
+      placeholder: boards/stm32mp2-dk/docs/01-boot-flow.md, or boot-chain.svg
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is unclear or wrong
+      description: Quote the sentence, or say which part of the diagram. On a phone? Say which one.
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What would have helped

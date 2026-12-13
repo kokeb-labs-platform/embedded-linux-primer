@@ -5,7 +5,7 @@
 **Bootloader, secure firmware, Linux kernel and a ready-to-flash SD card for
 Variscite i.MX 8M Plus modules, built from source with one command and no Yocto.**
 
-[![ci](https://github.com/N3b3x/embedded-linux-primer/actions/workflows/ci.yml/badge.svg)](https://github.com/N3b3x/embedded-linux-primer/actions/workflows/ci.yml)
+[![ci](https://github.com/kokeb-labs-platform/embedded-linux-primer/actions/workflows/ci.yml/badge.svg)](https://github.com/kokeb-labs-platform/embedded-linux-primer/actions/workflows/ci.yml)
 ![U-Boot 2026.04](https://img.shields.io/badge/U--Boot-2026.04-2563eb)
 ![TF-A 2.12](https://img.shields.io/badge/TF--A-2.12-e11d48)
 ![Linux 6.18 LTS](https://img.shields.io/badge/Linux-6.18_LTS-0d9488)
@@ -42,7 +42,7 @@ Variscite i.MX 8M Plus modules, built from source with one command and no Yocto.
 
 | Step | Command | What happens |
 | --- | --- | --- |
-| **1. Host setup** (once) | `git clone https://github.com/N3b3x/embedded-linux-primer && cd embedded-linux-primer/boards/imx8mp-variscite`<br>`./build.sh deps --install` | installs ~30 Ubuntu/Debian packages. The cross-compiler is downloaded later, automatically |
+| **1. Host setup** (once) | `git clone https://github.com/kokeb-labs-platform/embedded-linux-primer && cd embedded-linux-primer/boards/imx8mp-variscite`<br>`./build.sh deps --install` | installs ~30 Ubuntu/Debian packages. The cross-compiler is downloaded later, automatically |
 | **2. Build** (~25 min first time) | `./build.sh --accept-eula all`<br>or `./build.sh --accept-eula -r alpine all` | Debian 13 rootfs (full distro), or Alpine (tiny, no sudo). Ends with `SD card image: build/deploy/…img` |
 | **3. Flash** | `lsblk -dpo NAME,SIZE,TRAN,MODEL`<br>`./build.sh flash -d /dev/sdX --expand` | refuses system disks, shows the card, asks, writes, grows the partition to the whole card |
 | **4. Boot** | boot switch → **SD**, then `picocom -b 115200 /dev/ttyUSB0` | serial console: `ttymxc0` on DART, `ttymxc1` on VAR-SOM/SMARC. A screen shows penguins, then a login |
