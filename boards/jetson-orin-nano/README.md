@@ -6,7 +6,7 @@
 scripts: your own kernel and device trees, a root filesystem on SD, NVMe or USB, and
 a flash over USB recovery mode. Every command is explained.**
 
-[![ci](https://github.com/N3b3x/embedded-linux-primer/actions/workflows/ci.yml/badge.svg)](https://github.com/N3b3x/embedded-linux-primer/actions/workflows/ci.yml)
+[![ci](https://github.com/kokeb-labs-platform/embedded-linux-primer/actions/workflows/ci.yml/badge.svg)](https://github.com/kokeb-labs-platform/embedded-linux-primer/actions/workflows/ci.yml)
 ![Jetson Linux R36.4.3](https://img.shields.io/badge/Jetson_Linux-R36.4.3-76b900)
 ![JetPack 6.2](https://img.shields.io/badge/JetPack-6.2-76b900)
 ![Linux 5.15-tegra](https://img.shields.io/badge/Linux-5.15.148--tegra-0d9488)
@@ -83,7 +83,7 @@ re-enters recovery on every power-up.
 
 | Step | Command | What happens |
 | --- | --- | --- |
-| **1. Host setup** (once) | `git clone https://github.com/N3b3x/embedded-linux-primer && cd embedded-linux-primer/boards/jetson-orin-nano`<br>`./build.sh deps --install` | installs the packages NVIDIA's flash scripts need, plus kernel build tools. **x86-64 Ubuntu only** ([02](docs/02-host-setup.md)) |
+| **1. Host setup** (once) | `git clone https://github.com/kokeb-labs-platform/embedded-linux-primer && cd embedded-linux-primer/boards/jetson-orin-nano`<br>`./build.sh deps --install` | installs the packages NVIDIA's flash scripts need, plus kernel build tools. **x86-64 Ubuntu only** ([02](docs/02-host-setup.md)) |
 | **2a. First run: stock kernel** | `./build.sh --accept-license --stock-kernel all` | downloads about 2.6 GB, assembles the rootfs with NVIDIA's prebuilt kernel, generates the flash package. Needs `sudo` |
 | **2b. Or build your own kernel** | `./build.sh --accept-license all` | adds 370 MB of sources and compiler, builds the kernel, NVIDIA's modules and the device trees |
 | **3. Recovery mode** | jumper **REC–GND** on the 12-pin button header, USB-C to the PC, power on<br>`lsusb -d 0955:` | expect `ID 0955:7523 NVidia Corp.` ([11](docs/11-recovery-and-usb-flash.md)) |

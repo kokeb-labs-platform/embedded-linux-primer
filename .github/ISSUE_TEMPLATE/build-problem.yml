@@ -1,0 +1,57 @@
+---
+name: A step does not work
+description: A build, flash or boot step fails, or does something the chapter does not say.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problems go through a private security advisory, not an issue. See SECURITY.md.
+  - type: dropdown
+    id: board
+    attributes:
+      label: Board
+      options:
+        - i.MX 8M Plus (imx8mp-variscite)
+        - STM32MP1 (stm32mp1-dk2)
+        - STM32MP2 (stm32mp2-dk)
+        - Zynq-7000 (zynq7000-eclypse-z7)
+        - Jetson Orin Nano (jetson-orin-nano)
+        - None, it is about the shared docs or tools
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: Command or chapter
+      placeholder: ./build.sh kernel, or chapter 04-kernel.md
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The last 30 lines of output are usually enough. `./build.sh info` shows the pinned versions.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: Host
+      placeholder: Ubuntu 24.04 x86_64, or the container
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: "`git rev-parse --short HEAD`"
+    validations:
+      required: true

@@ -34,8 +34,8 @@ What happens, step by step:
 | erase the old environment | `sudo dd if=/dev/zero of=/dev/sdb bs=1M seek=7 count=1` | U-Boot saves its environment (`saveenv`) at 7 MiB. `bmaptool` and sparse writes skip blocks that are zero in the image, so on a re-used card an old saved `fdt_file` or `bootcmd` would survive the write. 7..8 MiB is free space before partition 1, so this is safe |
 | reread | `sudo blockdev --rereadpt /dev/sdb` | the kernel picks up the new partition table |
 | `--expand` | `echo ', +' \| sudo sfdisk -N 1 /dev/sdb` | partition 1 = from its start to the end of the card |
-|  | `sudo e2fsck -fy /dev/sdb1` | resize2fs requires a freshly checked filesystem |
-|  | `sudo resize2fs /dev/sdb1` | grow ext4 into the new space |
+| | `sudo e2fsck -fy /dev/sdb1` | resize2fs requires a freshly checked filesystem |
+| | `sudo resize2fs /dev/sdb1` | grow ext4 into the new space |
 | finish | `sync` | flush everything before you pull the card |
 
 Partial updates for faster iteration:

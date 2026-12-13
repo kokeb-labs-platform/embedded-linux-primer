@@ -2,7 +2,7 @@
 # every board's scripts are linted and every step is run in explain mode (--dry-run), which executes
 # all the argument handling, path logic and command construction without downloading or compiling.
 # Markdown lint, YAML lint and external link checks run through the shared workflows in
-# N3b3x/hf-general-ci-tools (ci-markdown-lint.yml, ci-yaml-lint.yml, ci-docs-linkcheck.yml).
+# kokeb-labs/ci-tools (ci-markdown-lint.yml, ci-yaml-lint.yml, ci-docs-linkcheck.yml).
 name: ci
 
 on:
@@ -74,6 +74,9 @@ jobs:
           python3 -m py_compile tools/*.py tools/release/*.py
           python3 tools/release/matrix.py > /dev/null
 
+      - name: no retired names or personal e-mail addresses
+        run: python3 tools/check-names.py
+
   docs:
     name: docs · links, diagrams, site
     runs-on: ubuntu-24.04
@@ -98,3 +101,6 @@ jobs:
         run: |
           pip install -r requirements-docs.txt
           python3 tools/build-site.py --strict
+
+      - name: the course outline lists every chapter
+        run: python3 tools/course.py

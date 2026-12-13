@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "repo": "N3b3x/embedded-linux-primer",
-  "pages": "https://n3b3x.github.io/embedded-linux-primer",
+  "repo": "kokeb-labs-platform/embedded-linux-primer",
+  "pages": "https://kokeb-labs-platform.github.io/embedded-linux-primer",
   "compression": {
     "xz": "xz -T1 -6 (single thread, fixed level): the multi-threaded and single-threaded encoders produce different bytes, so one thread keeps the output a pure function of the input and the xz version"
   },

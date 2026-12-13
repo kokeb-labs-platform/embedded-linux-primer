@@ -12,7 +12,7 @@ hide:
 
 [Start with the concepts](docs/01-what-is-an-embedded-linux-board.md){ .md-button .md-button--primary }
 [Pick a board](docs/04-choosing-a-board.md){ .md-button }
-[Source on GitHub](https://github.com/N3b3x/embedded-linux-primer){ .md-button }
+[Source on GitHub](https://github.com/kokeb-labs-platform/embedded-linux-primer){ .md-button }
 
 <div class="chips">
 <span class="chip boot">U-Boot</span>

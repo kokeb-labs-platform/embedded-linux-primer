@@ -20,7 +20,7 @@ changes. Run `./build.sh rootfs` or pass `-r` to rebuild it.
 
 ## Comparison
 
-|  | `debian` (default) | `alpine` | your tarball |
+| | `debian` (default) | `alpine` | your tarball |
 | --- | --- | --- | --- |
 | Size | a few hundred MB | ~10 MB | depends |
 | Init | systemd | busybox init | yours |
@@ -35,7 +35,7 @@ Default credentials for `debian` and `alpine` (change them in
 
 | User | Password | Notes |
 | --- | --- | --- |
-| `root` | `variscite` |  |
+| `root` | `variscite` | |
 | `var` | `variscite` | Debian only; member of `sudo`, `dialout`, `video`, `audio`... |
 
 ## Debian, step by step
